@@ -1,0 +1,48 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+:root{--rose:#ff5e7e;--rose-soft:#ffb3c1;--rose-pale:#ffe6ec;--ink:#2a2a2a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--rose-pale),#fff);}
+.container{max-width:1000px;margin:0 auto;padding:24px}
+.header{position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 24px;overflow:hidden}
+.header::before{content:"";position:absolute;inset:-30vh -10vw;background:
+  radial-gradient(circle at 20% 30%, rgba(255,94,126,.12) 0 40%,transparent 41%),
+  radial-gradient(circle at 80% 20%, rgba(255,179,193,.18) 0 40%,transparent 41%),
+  radial-gradient(circle at 60% 80%, rgba(255,94,126,.10) 0 40%,transparent 41%);
+  filter:blur(30px);z-index:0}
+.title{font-family:'Great Vibes',cursive;color:var(--rose);font-size:56px;margin:0 0 12px}
+.subtitle{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#a33}
+.card{position:relative;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(255,94,126,.18);padding:28px;backdrop-filter:blur(4px)}
+.message{font-family:'Playfair Display',serif;font-size:18px;line-height:1.9;white-space:pre-wrap}
+.divider{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:18px auto}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:28px}
+.gallery img{width:100%;height:260px;object-fit:cover;border-radius:14px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.08);transition:.35s ease}
+.gallery img:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(255,94,126,.25)}
+.footer{padding:40px 24px;text-align:center;color:#7a7a7a}
+.heart{color:var(--rose)}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:999}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.lightbox.active{display:flex}
+.lightbox .close{position:absolute;top:20px;right:24px;color:#fff;font-size:28px;cursor:pointer}
+/* Password Gate */
+#gate{position:fixed;inset:0;background:linear-gradient(180deg,var(--rose-pale),#fff);display:flex;align-items:center;justify-content:center;z-index:1000}
+.gate-card{background:#fff;border-radius:16px;padding:28px;width:min(92vw,420px);box-shadow:0 14px 30px rgba(0,0,0,.12);text-align:center}
+.gate-card h2{font-family:'Playfair Display',serif;margin:0 0 4px}
+.gate-card p{color:#666;margin:0 0 14px}
+.gate-input{display:flex;gap:8px}
+.gate-input input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid #e7ccd3;font-size:16px}
+.gate-input button{padding:12px 16px;border-radius:10px;border:none;background:var(--rose);color:#fff;font-weight:600;cursor:pointer}
+.err{color:#c03737;min-height:20px;margin-top:8px}
+/* Reveal effect when unlocked */
+.reveal{opacity:0;filter:blur(10px);transform:translateY(8px);transition:opacity .8s ease, filter .8s ease, transform .8s ease}
+body.unlocked .reveal{opacity:1;filter:blur(0);transform:none}
+/* Soft floating hearts after unlock */
+.hearts{position:fixed;left:0;right:0;bottom:10vh;display:none;pointer-events:none}
+body.unlocked .hearts{display:block}
+.heart-float{position:absolute;left:50%;width:18px;height:18px;background:var(--rose-soft);transform:rotate(45deg);opacity:.6;animation:rise 6s linear infinite}
+.heart-float::before,.heart-float::after{content:"";position:absolute;width:18px;height:18px;background:var(--rose-soft);border-radius:50%}
+.heart-float::before{left:-9px}
+.heart-float::after{top:-9px}
+@keyframes rise{from{transform:translate(-50%,0) rotate(45deg);opacity:.6}to{transform:translate(-50%,-70vh) rotate(45deg);opacity:0}}
